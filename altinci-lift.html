@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-v="7f19a1be"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="tr" data-v="f4dc1e0f"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altıncı Lift: oto servis, fiyatlar ve randevu</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23a92027%27/%3E%3Cg fill=%27%23fff%27%3E%3Cpath transform=%27translate(1.5 -.5)%27 fill-rule=%27evenodd%27 d=%27M20 5h-5C10 5 7 9 7 15v2a7.5 7.5 0 0 0 15 0 7 7 0 0 0-10-6c.6-1.300 1.700-2 3.200-2H20zM14.500 14a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400z%27/%3E%3Cpath d=%27M4 26h24v3H4z%27/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Binek araç bakım ve onarımı: fiyatlar ve siteden randevu.">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Altıncı Lift: oto servis"><meta property="og:description" content="Önce fiyat, sonra tamir. İşçilik fiyatları ve servis randevusu.">
@@ -81,11 +81,11 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}@media(max-width:40
 .say .motto{font-weight:700;font-size:clamp(24px,2.5vw,34px);line-height:1.15;margin:0 0 12px}
 @media(max-width:860px){.brand{font-size:min(24vw,170px)}}
 .crew{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:64px;align-items:start}.face{position:sticky;top:90px;aspect-ratio:4/5;background:var(--enamel);border-radius:3px;overflow:hidden}
-.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.face>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#c3d0d9;font-size:16px;opacity:0;transition:opacity .3s}.face .mark{width:112px;height:112px}.face .on{opacity:1}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.face{background:#e4e9ec}.face>div{position:absolute;inset:0;opacity:0;transition:opacity .3s}.face svg{position:absolute;left:0;bottom:0;width:100%;height:100%;fill:#b7c2c9}.face span{position:absolute;left:18px;top:14px;color:var(--mute);font-size:15px}.face .on{opacity:1}
 .men{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.men li{border-bottom:1px solid var(--line)}.men .man{display:block;width:100%;border:0;padding:20px 0;text-align:left;font-weight:400;color:var(--mute)}
 .man b{display:block;font:800 clamp(34px,3.6vw,48px)/1 "Sofia Sans Extra Condensed",sans-serif;margin-bottom:4px}.man[aria-expanded=true] b,.man:hover b{color:var(--ink)}.man[aria-expanded=true]{padding-bottom:8px}.men p{margin:0 0 14px;max-width:46ch}.men .more{padding-bottom:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:var(--enamel);border-color:var(--enamel);color:#fff}
-@media(max-width:860px){.crew{grid-template-columns:1fr;gap:18px}.face{position:relative;top:0;aspect-ratio:1;max-width:460px;width:100%}.face img{object-position:50% 20%}}
+@media(max-width:860px){.crew{grid-template-columns:1fr;gap:18px}.face{position:relative;top:0;aspect-ratio:1;max-width:460px;width:100%}.face img{object-position:50% 20%}.face span{display:none}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#a92027"/><g fill="#fff"><path transform="translate(1.5 -.5)" fill-rule="evenodd" d="M20 5h-5C10 5 7 9 7 15v2a7.500 7.500 0 0 0 15 0 7 7 0 0 0-10-6c.6-1.300 1.700-2 3.200-2H20zM14.500 14a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400z"/><path d="M4 26h24v3H4z"/></g></svg><span>Altıncı Lift<small>Oto servis</small></span></a>
 <nav aria-label="Bölümler"><a href="#prices">Fiyatlar</a><a href="#why">Çalışma şeklimiz</a><a href="#ustalar" id="navMen">Ustalar</a><a href="#cases">Örnekler</a><a href="#faq">Sorular</a><a href="#contacts">İletişim</a></nav>
@@ -305,7 +305,7 @@ new IntersectionObserver(([e])=>$("bar").classList.toggle("away",e.isIntersectin
 /* Ustalar: soldaki fotoğraf seçilen ismi gösterir */
 function pickMan(id){usta=id;[...$("chips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===id));slots()}
 function showMan(i){[...$("face").children].forEach((e,j)=>e.classList.toggle("on",j===i));[...$("men").children].forEach((li,j)=>{li.firstChild.setAttribute("aria-expanded",j===i);li.lastChild.hidden=j!==i})}
-MEN.forEach((m,i)=>{const f=el(m.photo?"img":"div");if(m.photo){f.src=m.photo;f.alt=m.name}else f.append(document.querySelector(".mark").cloneNode(true),el("span",m.name+", fotoğraf yakında"));$("face").append(f);
+MEN.forEach((m,i)=>{const f=el(m.photo?"img":"div");if(m.photo){f.src=m.photo;f.alt=m.name}else {f.innerHTML='<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M160 92c-38 0-62 28-62 68 0 27 9 52 24 68v27c0 12-7 20-20 25l-50 18c-32 12-50 34-50 72v30h316v-30c0-38-18-60-50-72l-50-18c-13-5-20-13-20-25v-27c15-16 24-41 24-68 0-40-24-68-62-68z"/></svg>';f.append(el("span","Fotoğraf yakında"))}$("face").append(f);
  const li=el("li"),b=el("button",null,"man"),more=el("div",null,"more"),go=el("button","Bu ustayı seç","go");b.type=go.type="button";b.append(el("b",m.name),m.role);b.onclick=()=>showMan(i);
  go.onclick=()=>{pickMan(m.id);$("book").scrollIntoView()};if(m.about)more.append(el("p",m.about));more.append(go);li.append(b,more);$("men").append(li)});
 [{id:"",name:"Fark etmez"},...MEN].forEach(m=>{const b=el("button",m.name);b.type="button";b.dataset.m=m.id;b.onclick=()=>pickMan(m.id);$("chips").append(b)});
